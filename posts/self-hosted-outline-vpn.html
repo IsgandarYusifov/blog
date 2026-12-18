@@ -1,0 +1,55 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Running Your Own Outline VPN Server vs. Commercial VPNs | Isgandar Yusifov</title>
+  <meta name="description" content="Deploying a personal Outline VPN on a cloud VPS clarifies what VPNs actually protect and what commercial ads exaggerate.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
+</head>
+<body id="top">
+<div class="wrap">
+  <header class="site-header">
+    <a class="site-brand" href="../index.html">Isgandar Yusifov</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../index.html" class="active">Writing</a>
+      <a href="../archive.html">Archive</a>
+      <button type="button" id="theme-toggle" class="theme-toggle">Light</button>
+    </nav>
+  </header>
+
+  <main>
+    <a class="back-link" href="../index.html">&larr; All posts</a>
+
+    <article>
+      <header class="article-header">
+        <div class="post-meta">
+          <time datetime="2026-12-02">Dec 02, 2026</time>
+        </div>
+        <h1>Running Your Own Outline VPN Server vs. Commercial VPNs</h1>
+      </header>
+
+<p>Privacy and network censorship came up repeatedly in our seminar discussions on "Big Brother 2.0." Most people hear the word VPN and think immediately of commercial apps advertised on every podcast, often promising total online invisibility for a few euros a month. Setting up my own VPN server with <a href="https://getoutline.org/" target="_blank" rel="noopener">Outline</a> on a cloud VPS gave me a much more realistic picture of what a VPN actually does.</p>
+
+<p>Technically, deploying Outline is surprisingly painless compared to writing raw OpenVPN or WireGuard configs by hand. Within minutes you have a private Shadowsocks-based server running under your own account, with simple access keys you can revoke or share with a teammate. The clearest upside is transparency: instead of trusting a commercial provider's marketing claim that they "keep zero logs," you control the server yourself and know nobody is reselling your traffic metadata.</p>
+
+<p>At the same time, self-hosting strips away the illusion of magic anonymity. Every packet still leaves from a single VPS IP address tied to your billing account, so your cloud host and anyone correlating that static IP can still see where traffic exits. A personal VPN does not replace Tor or fix browser fingerprinting. What it genuinely solves is protecting traffic on untrusted public Wi-Fi and getting around simple local network blocks without paying a black-box subscription. Knowing the exact threat model matters far more than trusting an advertisement.</p>
+    </article>
+
+    <nav class="post-nav" aria-label="Post navigation">
+      <a class="prev" href="persistent-linux-live-usb.html"><span class="nav-label">&larr; Older</span>Building a Persistent Linux Live-USB: What It Teaches You About Operating Systems</a>
+      <a class="next" href="balanced-pc-memory-shortage.html"><span class="nav-label">Newer &rarr;</span>Picking Balanced PC Parts When Memory Prices Spike: Specs Over Marketing</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <span>Isgandar Yusifov</span>
+    <span><a href="#top">Back to top</a></span>
+  </footer>
+</div>
+</body>
+</html>

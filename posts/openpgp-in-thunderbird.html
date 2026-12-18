@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Setting Up OpenPGP in Mozilla Thunderbird: Why Encrypted Email Still Feels Niche | Isgandar Yusifov</title>
+  <meta name="description" content="Hands-on notes from configuring end-to-end OpenPGP encryption in Thunderbird and why everyday email users rarely bother.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
+</head>
+<body id="top">
+<div class="wrap">
+  <header class="site-header">
+    <a class="site-brand" href="../index.html">Isgandar Yusifov</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../index.html" class="active">Writing</a>
+      <a href="../archive.html">Archive</a>
+      <button type="button" id="theme-toggle" class="theme-toggle">Light</button>
+    </nav>
+  </header>
+
+  <main>
+    <a class="back-link" href="../index.html">&larr; All posts</a>
+
+    <article>
+      <header class="article-header">
+        <div class="post-meta">
+          <time datetime="2026-12-15">Dec 15, 2026</time>
+        </div>
+        <h1>Setting Up OpenPGP in Mozilla Thunderbird: Why Encrypted Email Still Feels Niche</h1>
+      </header>
+
+<p>This semester I configured end-to-end OpenPGP encryption on my TalTech mailbox using <a href="https://www.thunderbird.net/" target="_blank" rel="noopener">Mozilla Thunderbird</a> and the <a href="https://keys.openpgp.org/" target="_blank" rel="noopener">keys.openpgp.org</a> keyserver. On paper, the workflow sounds simple: generate a key pair, publish the public key, verify your email address, import the recipient's public key, and send a plain-text encrypted message.</p>
+
+<p>Actually walking through every step showed why most people still send ordinary unencrypted email. Thunderbird deserves credit for supporting OpenPGP natively without third-party add-ons, which is much smoother than older command-line setups. Even so, the user still has to manage several fragile details manually:</p>
+
+<ul>
+  <li>Backing up the secret key with a passphrase so a lost laptop does not permanently lock out old mail.</li>
+  <li>Remembering to click the keyserver verification link, because until you confirm ownership, searching by email address returns a 404.</li>
+  <li>Explicitly marking an imported recipient key as accepted before encryption turns on.</li>
+  <li>Switching the outgoing message format from HTML to plain text when strict compatibility is needed.</li>
+</ul>
+
+<p>Comparing email to modern messengers like Signal highlights a classic usability versus security gap. Email was designed in the 1970s as an open, federated protocol without built-in end-to-end encryption. OpenPGP remains a solid, provider-independent way to protect messages at rest, yet until key discovery and verification happen invisibly in the background, encrypted email will likely stay mostly in the hands of technical users.</p>
+    </article>
+
+    <nav class="post-nav" aria-label="Post navigation">
+      <a class="prev" href="defensive-programming-murphys-law.html"><span class="nav-label">&larr; Older</span>Murphy's Law in Everyday Software: Why Defensive Programming Is an Ethical Habit</a>
+      <a class="next" href="ai-and-studying-it.html"><span class="nav-label">Newer &rarr;</span>Using AI While Studying IT: Where Help Turns Into a Shortcut</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <span>Isgandar Yusifov</span>
+    <span><a href="#top">Back to top</a></span>
+  </footer>
+</div>
+</body>
+</html>

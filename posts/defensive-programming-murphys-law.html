@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Murphy's Law in Everyday Software: Why Defensive Programming Is an Ethical Habit | Isgandar Yusifov</title>
+  <meta name="description" content="Small bugs in input validation and memory handling look harmless in class tests, until real users hit edge cases.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
+</head>
+<body id="top">
+<div class="wrap">
+  <header class="site-header">
+    <a class="site-brand" href="../index.html">Isgandar Yusifov</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../index.html" class="active">Writing</a>
+      <a href="../archive.html">Archive</a>
+      <button type="button" id="theme-toggle" class="theme-toggle">Light</button>
+    </nav>
+  </header>
+
+  <main>
+    <a class="back-link" href="../index.html">&larr; All posts</a>
+
+    <article>
+      <header class="article-header">
+        <div class="post-meta">
+          <time datetime="2026-12-11">Dec 11, 2026</time>
+        </div>
+        <h1>Murphy's Law in Everyday Software: Why Defensive Programming Is an Ethical Habit</h1>
+      </header>
+
+<p>Lecture 9 on IT risks and Murphy's Law came down to a simple rule: if a system can be pushed into an unexpected state, sooner or later somebody will push it there. Writing C programs throughout this semester turned that abstract idea into something very concrete. A program that works perfectly on clean test numbers can break instantly when a user enters <code>2.5</code> for an integer, types <code>1x</code> at a confirmation prompt, or submits a number large enough to overflow a signed 32-bit <code>int</code>.</p>
+
+<p>The same pattern shows up with dynamic memory and file I/O. Skipping a <code>NULL</code> check after <code>malloc</code> or <code>fopen</code> rarely fails on a student laptop with gigabytes of free RAM, so it is easy to treat error handling as boilerplate. Even resizing an array safely requires storing the return value in a temporary pointer first:</p>
+
+<pre><code>struct Item *temp = realloc(list.data, newCapacity * sizeof *temp);
+if (temp == NULL) {
+    return 0;
+}
+list.data = temp;
+list.capacity = newCapacity;</code></pre>
+
+<p>If you overwrite <code>list.data</code> directly and <code>realloc</code> fails, you lose the only pointer to the original block and leak memory while crashing or corrupting state. Defensive programming is usually taught as a technical checklist, yet it is also an ethical habit. Modern software manages money, health data, and personal accounts. Assuming users will behave neatly or that hardware will never fail is not just sloppy code; it pushes avoidable risk onto people who trust the system.</p>
+    </article>
+
+    <nav class="post-nav" aria-label="Post navigation">
+      <a class="prev" href="balanced-pc-memory-shortage.html"><span class="nav-label">&larr; Older</span>Picking Balanced PC Parts When Memory Prices Spike: Specs Over Marketing</a>
+      <a class="next" href="openpgp-in-thunderbird.html"><span class="nav-label">Newer &rarr;</span>Setting Up OpenPGP in Mozilla Thunderbird: Why Encrypted Email Still Feels Niche</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <span>Isgandar Yusifov</span>
+    <span><a href="#top">Back to top</a></span>
+  </footer>
+</div>
+</body>
+</html>
